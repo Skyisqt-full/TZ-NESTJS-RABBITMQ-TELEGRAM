@@ -1,0 +1,45 @@
+{
+  "name": "nestjs-rabbitmq-telegram",
+  "version": "1.0.0",
+  "description": "Nest.js microservices: Producer + Consumer over RabbitMQ + Telegram notifications service",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start:dev:producer": "ts-node-dev --respawn --transpile-only src/producer/main.ts",
+    "start:dev:consumer": "ts-node-dev --respawn --transpile-only src/consumer/main.ts",
+    "start:dev:telegram": "ts-node-dev --respawn --transpile-only src/telegram/main.ts",
+    "start:prod:producer": "node dist/producer/main.js",
+    "start:prod:consumer": "node dist/consumer/main.js",
+    "start:prod:telegram": "node dist/telegram/main.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/swagger": "^11.0.0",
+    "amqplib": "^0.10.5",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.0.0",
+    "@types/amqplib": "^0.10.6",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.7",
+    "@types/supertest": "^6.0.2",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.2.5",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.7.3"
+  }
+}

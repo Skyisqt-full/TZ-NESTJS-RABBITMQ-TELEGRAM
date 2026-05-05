@@ -1,0 +1,55 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: nest-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  producer:
+    build: .
+    container_name: nest-producer
+    command: npm run start:prod:producer
+    env_file:
+      - .env
+    ports:
+      - "3001:3001"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  consumer:
+    build: .
+    container_name: nest-consumer
+    command: npm run start:prod:consumer
+    env_file:
+      - .env
+    ports:
+      - "3002:3002"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      telegram:
+        condition: service_started
+
+  telegram:
+    build: .
+    container_name: nest-telegram
+    command: npm run start:prod:telegram
+    env_file:
+      - .env
+    ports:
+      - "3003:3003"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+volumes:
+  rabbitmq_data:
